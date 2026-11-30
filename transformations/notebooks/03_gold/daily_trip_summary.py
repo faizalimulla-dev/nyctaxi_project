@@ -1,5 +1,10 @@
 # Databricks notebook source
 from pyspark.sql.functions import sum, avg, count, min, max, col, round
+import sys
+import os
+
+sysAppendDirPath = os.path.join(os.getcwd(), '../..')
+sys.path.append(sysAppendDirPath)
 from modules.utils.dateTimeProcesses import getCurrMonthsAgoNthDate
 
 # COMMAND ----------

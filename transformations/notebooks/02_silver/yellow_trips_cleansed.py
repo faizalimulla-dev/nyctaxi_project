@@ -1,6 +1,11 @@
 # Databricks notebook source
 from pyspark.sql.functions import min, max, when, col, timestamp_diff
 from datetime import date
+import sys
+import os
+
+sysAppendDirPath = os.path.join(os.getcwd(), '../..')
+sys.path.append(sysAppendDirPath)
 from modules.utils.dateTimeProcesses import getCurrMonthsAgoNthDate
 
 # COMMAND ----------
