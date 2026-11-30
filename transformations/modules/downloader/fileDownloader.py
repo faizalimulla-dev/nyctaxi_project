@@ -3,7 +3,7 @@ import shutil
 import os
 
 def downFromUrl(url: str, dirPath: str, fileName: str):
-    response = urllib.request.urlOpen(url)
+    response = urllib.request.urlopen(url)
     os.makedirs(dirPath, exist_ok=True)
 
     with open(os.path.join(dirPath, fileName), 'wb') as f:
