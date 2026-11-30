@@ -1,10 +1,9 @@
 # Databricks notebook source
 from pyspark.sql.functions import current_timestamp
-from datetime import date
-from dateutil.relativedelta import relativedelta
+from modules.utils.dateTimeProcesses import getCurrMonthsAgo
 
-target_months_ago = date.today() - relativedelta(months=16)
-targetDate = target_months_ago.strftime('%Y-%m')
+
+targetDate = getCurrMonthsAgo(monthsAgo=16)
 
 df = spark.read.format('parquet').load(f'/Volumes/nyctaxi/00_landing/data_sources/nyctaxi_yellow/{targetDate}/*')
 
