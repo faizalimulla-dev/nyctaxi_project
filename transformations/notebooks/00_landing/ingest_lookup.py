@@ -1,20 +1,20 @@
 # Databricks notebook source
-import urllib.request
-import shutil
+import sys
 import os
+from modules.downloader.fileDownloader import downFromUrl
 
-try:
-    url = 'https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv'
+sysAppendDirPath = os.path.join(os.getcwd(), '../..')
+sys.path.append(sysAppendDirPath)
 
-    response = urllib.request.urlopen(url)
+dirPath = '/Volumes/nyctaxi/00_landing/data_sources/lookup'
 
-    dirPath = '/Volumes/nyctaxi/00_landing/data_sources/lookup/'
+try:    
+    downFromUrl(
+        url='https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv',
+        dirPath=dirPath,
+        fileName='taxi_zone_lookup.csv'
+        )
 
-    os.makedirs(dirPath, exist_ok=True)
-
-    with open(f'{dirPath}/taxi_zone_lookup.csv', 'wb') as f:
-        shutil.copyfileobj(response, f)
-    
     dbutils.jobs.taskValues.set(key='continueDownstream', value='yes')
 
 except Exception as e:

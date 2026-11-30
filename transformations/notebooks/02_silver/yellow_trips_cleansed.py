@@ -1,23 +1,18 @@
 # Databricks notebook source
 from pyspark.sql.functions import min, max, when, col, timestamp_diff
 from datetime import date
-from dateutil.relativedelta import relativedelta
+from modules.utils.dateTimeProcesses import getCurrMonthsAgoNthDate
 
 # COMMAND ----------
-
 df = spark.read.table('nyctaxi.01_bronze.yellow_trips_raw')
 
 # COMMAND ----------
-
-target_months = date.today() - relativedelta(months=16)
-target_months_first_day = target_months.replace(day=1)
+target_months_first_day = getCurrMonthsAgoNthDate(monthsAgo=16, dayNumber=1)
 
 # COMMAND ----------
-
 df = df.filter(df.tpep_pickup_datetime >= target_months_first_day)
 
 # COMMAND ----------
-
 df = df.select(
     when(col('VendorID') == 1, 'Creative Mobile Technologies, LLC').\
         when(col('VendorID') == 2, 'Curb Mobility, LLC').\
