@@ -1,12 +1,12 @@
 # Databricks notebook source
 import sys
 import os
-from modules.downloader.fileDownloader import downFromUrl
 from datetime import date
 from dateutil.relativedelta import relativedelta
 
 sysAppendDirPath = os.path.join(os.getcwd(), '../..')
 sys.path.append(sysAppendDirPath)
+from modules.downloader.fileDownloader import downFromUrl
 
 target_months_ago = date.today() - relativedelta(months=16)
 targetDate = target_months_ago.strftime('%Y-%m')

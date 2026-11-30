@@ -1,10 +1,10 @@
 # Databricks notebook source
 import sys
 import os
-from modules.downloader.fileDownloader import downFromUrl
 
 sysAppendDirPath = os.path.join(os.getcwd(), '../..')
 sys.path.append(sysAppendDirPath)
+from modules.downloader.fileDownloader import downFromUrl
 
 dirPath = '/Volumes/nyctaxi/00_landing/data_sources/lookup'
 
