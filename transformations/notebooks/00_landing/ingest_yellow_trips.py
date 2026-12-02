@@ -7,7 +7,7 @@ sys.path.append(sysAppendDirPath)
 from modules.downloader.fileDownloader import downFromUrl
 from modules.utils.dateTimeProcesses import getCurrMonthsAgo
 
-targetDate = getCurrMonthsAgo(monthsAgo=17)
+targetDate = getCurrMonthsAgo(monthsAgo=16)
 
 url = f'https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_{targetDate}.parquet'
 

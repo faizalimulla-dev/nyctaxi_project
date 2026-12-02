@@ -13,7 +13,7 @@ df = spark.read.table('nyctaxi.02_silver.yellow_trips_enriched')
 
 # COMMAND ----------
 
-target_months_first_day = getCurrMonthsAgoNthDate(monthsAgo=17, dayNumber=1)
+target_months_first_day = getCurrMonthsAgoNthDate(monthsAgo=16, dayNumber=1)
 
 # COMMAND ----------
 
