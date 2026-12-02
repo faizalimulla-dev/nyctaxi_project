@@ -1,15 +1,13 @@
 # Databricks notebook source
 import sys
 import os
-from datetime import date
-from dateutil.relativedelta import relativedelta
 
 sysAppendDirPath = os.path.join(os.getcwd(), '../..')
 sys.path.append(sysAppendDirPath)
 from modules.downloader.fileDownloader import downFromUrl
+from modules.utils.dateTimeProcesses import getCurrMonthsAgo
 
-target_months_ago = date.today() - relativedelta(months=16)
-targetDate = target_months_ago.strftime('%Y-%m')
+targetDate = getCurrMonthsAgo(monthsAgo=17)
 
 url = f'https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_{targetDate}.parquet'
 

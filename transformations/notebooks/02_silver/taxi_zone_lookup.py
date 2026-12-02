@@ -31,15 +31,6 @@ dt.toDF().createOrReplaceTempView('tv')
 
 # COMMAND ----------
 
-# locIdInSourceObjs = spark.sql('select sv.location_id from sv, tv where sv.location_id = tv.location_id').collect()
-# locIdInSourceList = f"({','.join(map(str, [row.location_id for row in locIdInSourceObjs]))})"
-
-# locIdInTargetObjs = spark.sql('select tv.location_id from sv, tv where tv.location_id = sv.location_id').collect()
-# locIdInTargetList = f"({[row.location_id for row in locIdInTargetObjs]})"
-
-# locIdWithNullEdObjs = spark.sql('select tv.location_id from sv, tv where tv.location_id = sv.location_id AND tv.end_date IS NULL').collect()
-# locIdWithNullEdList = f"({[row.location_id for row in locIdWithNullEdObjs]})"
-
 sourceLocIdObjs = spark.sql('select location_id from sv').collect()
 sourceLocIdList = ','.join(map(str, [row.location_id for row in sourceLocIdObjs]))
 

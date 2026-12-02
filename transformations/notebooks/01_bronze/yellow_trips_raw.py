@@ -8,7 +8,7 @@ sys.path.append(sysAppendDirPath)
 from modules.utils.dateTimeProcesses import getCurrMonthsAgo
 
 
-targetDate = getCurrMonthsAgo(monthsAgo=16)
+targetDate = getCurrMonthsAgo(monthsAgo=17)
 
 df = spark.read.format('parquet').load(f'/Volumes/nyctaxi/00_landing/data_sources/nyctaxi_yellow/{targetDate}/*')
 
