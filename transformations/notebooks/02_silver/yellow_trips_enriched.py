@@ -1,5 +1,19 @@
 # Databricks notebook source
-dfTrips = spark.read.table('nyctaxi.02_silver.yellow_trips_cleansed')
+import sys
+import os
+from pyspark.sql.functions import col
+
+# COMMAND ----------
+
+sysAppendDirPath = os.path.join(os.getcwd(), '../..')
+sys.path.append(sysAppendDirPath)
+from modules.utils.dateTimeProcesses import getCurrMonthsAgoNthDate
+target_months_first_day = getCurrMonthsAgoNthDate(monthsAgo=16, dayNumber=1)
+
+# COMMAND ----------
+
+dfTrips = spark.read.table('nyctaxi.02_silver.yellow_trips_cleansed').\
+    filter(col('tpep_pickup_datetime') >= target_months_first_day)
 
 # COMMAND ----------
 
